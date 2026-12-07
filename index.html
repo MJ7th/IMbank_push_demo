@@ -83,13 +83,13 @@ code{background:#eef1f6;padding:1px 5px;border-radius:4px}ul{padding-left:20px;m
  <div class="seg" id="viewSeg" style="display:none"><button data-v="both" class="on">나란히 보기</button><button data-v="admin">관리자 화면</button><button data-v="user">고객 화면</button></div>
  <div class="who" id="who"></div>
 </header>
-<div class="warn">※ iM뱅크 적용을 <b>가정한 시연용 프로토타입</b>입니다. 실제 iM뱅크 앱이 아니며, 고객 · 이벤트는 <b>합성 데이터</b>, 푸시 효과는 <b>가정값</b>입니다. 예금 · 적금 · 이체 등 금융 거래 기능은 없으며, 로그인과 회원가입은 <b>시연용</b>입니다 (실제 개인정보나 실제로 쓰는 비밀번호를 넣지 마세요).</div>
+<div class="warn">※ iM뱅크 적용을 <b>가정한 시연용 프로토타입</b>입니다. 실제 iM뱅크 앱이 아니며, 고객 · 이벤트는 <b>합성 데이터</b>입니다. 예금 · 적금 · 이체 등 금융 거래 기능은 없으며, 로그인과 회원가입은 <b>시연용</b>입니다 (실제 개인정보나 실제로 쓰는 비밀번호를 넣지 마세요).</div>
 
 <main>
 <!-- ================= 관리자 ================= -->
 <div id="adminCol">
  <div id="adminApp" style="display:none">
- <div class="tabs" id="aTabs"><button data-t="send" class="on">① 푸시 발송</button><button data-t="res">② A/B 결과</button><button data-t="info">③ 데이터 · 모델 · 한계</button></div>
+ <div class="tabs" id="aTabs"><button data-t="send" class="on">① 푸시 발송</button><button data-t="info">② 데이터 · 모델 · 한계</button></div>
 
  <section id="a-send" class="pane on">
   <div class="card"><h3>1. 대상 고객 선택</h3>
@@ -105,22 +105,14 @@ code{background:#eef1f6;padding:1px 5px;border-radius:4px}ul{padding-left:20px;m
    <div class="row"><div><label>제목</label><input id="title" type="text"></div>
    <div><label>누르면 이동할 화면</label><select id="land"><option value="event">첫 달 이벤트</option><option value="report">소비 리포트</option><option value="branch">영업점 · 앱 함께 쓰기</option></select></div></div>
    <div style="height:10px"></div>
-   <label>내용 (연령대를 고르면 시연용 문구가 채워집니다)</label><textarea id="body" rows="3"></textarea><div style="height:10px"></div>
-   <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="ctrl" checked style="width:auto"> 대조군 분할 (대상의 절반에게는 보내지 않고 효과 비교용으로 남김)</label></div>
+   <label>내용 (연령대를 고르면 시연용 문구가 채워집니다)</label><textarea id="body" rows="3"></textarea></div>
   <div class="card"><h3>3. 발송</h3>
    <button class="btn" id="send">푸시 발송</button> <button class="btn gray" id="reset">발송 기록 초기화</button>
    <div id="sres"></div></div>
   <div class="card"><h3>캠페인 현황</h3><div id="camps"><p class="note">아직 발송한 캠페인이 없습니다.</p></div>
-   <p class="note">열람 수는 이 시연에서 고객 화면의 알림을 직접 누른 횟수입니다 (실제 기록). 활성화 효과는 ② A/B 결과에서 가정값으로 계산합니다.</p></div>
+   <p class="note">열람 수는 이 시연에서 고객 화면의 알림을 직접 누른 횟수입니다 (실제 기록). 앱 재방문 같은 활성화 효과는 실제 사용자가 있어야 측정할 수 있어, 이 시연에서는 발송 · 열람까지만 기록합니다.</p></div>
  </section>
 
- <section id="a-res" class="pane">
-  <div class="card"><h3>A/B 실험 결과 (가정 효과 적용 시뮬레이션)</h3>
-   <div class="row"><div><label>캠페인</label><select id="camp"></select></div>
-   <div><label>가정한 효과: 푸시를 받은 이탈 고객 중 활성으로 돌아서는 비율 (%)</label><input id="eff" type="number" value="8" min="0" max="100"></div></div>
-   <p class="note">효과는 실제로 측정한 값이 아니라 위에서 입력한 <b>가정값</b>입니다. 활성 = 가입 후 8~30일에 1회 이상 로그인한 고객(MAU 기준, 이탈의 반대).</p></div>
-  <div id="rout"></div>
- </section>
 
  <section id="a-info" class="pane">
   <div class="card"><h3>시연에 쓰인 데이터와 모델</h3><div class="kpis" id="kpis"></div>
@@ -129,18 +121,18 @@ code{background:#eef1f6;padding:1px 5px;border-radius:4px}ul{padding-left:20px;m
    <li><b>예측 시점:</b> 가입 7일째 (그 뒤에 푸시 발송)</li>
    <li><b>이탈(정답, MAU 기준):</b> 가입 후 8~30일 로그인 0회 (1회 이상이면 월간 활성) — 발송 기준이 아니라 결과를 판정하는 기준</li>
    <li><b>발송 대상:</b> 이탈 위험 점수 상위 N% (기본 30%) 중 마케팅 수신에 동의한 고객</li>
-   <li><b>대조군:</b> 대상 고객을 무작위 50:50 분할 (캠페인 번호를 시드로 사용해 재현 가능)</li></ul></div>
+   <li><b>기록하는 지표:</b> 발송 수, 수신 미동의 제외 수, 열람 수 · 열람률 (고객이 알림을 직접 누른 실제 기록)</li></ul></div>
   <div class="card"><h3>화면 구성</h3><ul>
-   <li><b>관리자 화면:</b> 대상 선택, 문구 작성, 발송, 캠페인 현황, A/B 결과. 위험 점수와 실험 정보는 관리자만 봅니다.</li>
+   <li><b>관리자 화면:</b> 대상 선택, 문구 작성, 발송, 캠페인 현황(발송 · 열람). 위험 점수는 관리자만 봅니다.</li>
    <li><b>고객 화면:</b> 홈, 알림함, 혜택 안내, 알림 설정. 회원가입한 계정이나 시연용 고객 번호로 로그인합니다. 관리자는 미리보기로 확인합니다.</li>
    <li><b>로그인과 회원가입:</b> 로그인 화면은 하나입니다. 관리자 계정으로 로그인하면 관리자 화면으로, 고객 계정으로 로그인하면 고객 화면으로 넘어갑니다. 회원가입하면 시연용 합성 고객 한 명이 새 계정에 연결됩니다. 5회 틀리면 30초 동안 잠깁니다.</li></ul></div>
   <div class="card"><h3>합성 데이터 생성 원리</h3><p>고객마다 숨은 "관심도"를 정규분포에서 뽑고(연령 · 유입 경로에 따라 평균을 보정), 일별 기대 이벤트 수를 <code>기준값 × exp(0.9×관심도) × exp(−감소속도×일수)</code>로 정한 뒤 푸아송 분포로 실제 횟수를 뽑았습니다. 수신 동의는 고객의 75%가 동의한다고 가정해 무작위로 정했습니다.</p></div>
   <div class="card"><h3>한계</h3><ul>
    <li>데이터는 합성이며 연령 · 유입별 차이와 수신 동의 비율도 가정입니다. 이탈 규칙을 직접 정했기 때문에 모델 성능은 실제 성과를 뜻하지 않습니다.</li>
-   <li>푸시 효과는 가정값을 넣은 시뮬레이션입니다. 고객 화면의 소비 리포트 금액도 합성 값입니다.</li>
+   <li>실제 사용자가 없어 푸시 · 캠페인이 이탈을 줄였는지(재방문 효과)는 측정하지 않았습니다. 고객 화면의 소비 리포트 금액도 합성 값입니다.</li>
    <li>이 페이지는 서버 없이 브라우저 안에서만 동작합니다. 발송 기록 · 알림함 · 수신 동의는 이 브라우저에 저장되어 새로고침해도 남고 같은 기기의 다른 탭과 공유되지만, 다른 기기와는 공유되지 않습니다 (그러려면 서버 버전 app.py 필요).</li>
    <li>이 페이지의 로그인은 브라우저 안에서만 확인하는 시연용이라 보안 기능이 아닙니다 (계정 정보가 페이지 코드에 들어 있음). 서버 버전(app.py)은 비밀번호를 해시로 저장하고 세션으로 권한을 확인합니다.</li>
-   <li>실제 도입 시에는 푸시 서비스(FCM 등) 연동, 본인 인증, 개인정보 가명처리, 실험 심의가 필요합니다.</li></ul></div>
+   <li>실제 도입 시에는 푸시 서비스(FCM 등) 연동, 본인 인증, 개인정보 가명처리, 효과 측정 설계가 필요합니다.</li></ul></div>
  </section>
 </div>
 </div>
@@ -184,7 +176,7 @@ function acctOf(cid){for(const k in accounts)if(accounts[k].cid===cid)return k;r
 /* 저장: 발송 기록 · 알림함 · 수신 동의는 이 브라우저의 localStorage 에 둔다. 같은 기기의 다른 탭(관리자 탭과 고객 탭)이 함께 쓰고,
    한 탭에서 바뀌면 다른 탭에 storage 이벤트로 전달된다. 로그인 상태는 탭마다 따로(sessionStorage) 둔다.
    다른 기기와는 공유되지 않는다 (그러려면 서버 버전 app/app.py 가 필요하다). */
-const KEY='pushdemo-v2',AKEY='pushdemo-auth';
+const KEY='pushdemo-v3',AKEY='pushdemo-auth';
 function save(){try{const ov={};R.forEach(r=>{const v=consent.get(r.id);if(v!==(r.consent===1))ov[r.id]=v});
  localStorage.setItem(KEY,JSON.stringify({campaigns:campaigns.map(c=>({id:c.id,title:c.title,body:c.body,land:c.land,excluded:c.excluded,time:c.time,opens:[...c.opens],rows:c.rows.map(x=>[x.c.id,x.g])})),inbox,consent:ov,accounts}))}catch(e){}}
 function load(){R.forEach(r=>consent.set(r.id,r.consent===1));campaigns=[];inbox={};accounts={};
@@ -218,16 +210,14 @@ $('send').onclick=()=>{
  const t=targets(),title=$('title').value.trim()||BRAND,body=$('body').value.trim();
  if(!body){$('sres').innerHTML='<p class="note" style="color:#b00">메시지 내용을 입력하세요.</p>';return}
  if(!t.list.length){$('sres').innerHTML='<p class="note" style="color:#b00">발송 대상 고객이 없습니다.</p>';return}
- const id=campaigns.length+1,rng=mulberry32(id*9973),use=$('ctrl').checked;
- // 무작위 배정: 순서를 섞은 뒤 앞의 절반을 푸시 받는 군(T), 나머지를 대조군(C)으로 둔다 (두 군의 인원이 같아짐)
- const order=t.list.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- const isT=new Set(use?order.slice(0,Math.ceil(order.length/2)):order);
- const rows=t.list.map((r,i)=>({c:r,g:isT.has(i)?'T':'C'}));
+ const id=campaigns.length+1;
+ // 발송 대상(위험 상위 중 수신 동의자) 전원에게 보낸다
+ const rows=t.list.map(r=>({c:r,g:'T'}));
  const camp={id,title,body,land:$('land').value,rows,excluded:t.excluded,time:Date.now(),opens:new Set()};
  campaigns.push(camp);
  rows.forEach(x=>{if(x.g==='T')(inbox[x.c.id]=inbox[x.c.id]||[]).unshift({camp:id,title,body,land:camp.land,time:camp.time,read:false})});
- const T=rows.filter(x=>x.g==='T'),C=rows.filter(x=>x.g==='C');
- $('sres').innerHTML=`<div class="okbox">캠페인 #${id}: 푸시 ${T.length.toLocaleString()}명 발송, 대조군 ${C.length.toLocaleString()}명, 수신 미동의 제외 ${t.excluded.toLocaleString()}명 — 고객 화면에서 알림을 확인하세요.</div>`;
+ const T=rows;
+ $('sres').innerHTML=`<div class="okbox">캠페인 #${id}: 푸시 ${T.length.toLocaleString()}명 발송, 수신 미동의 제외 ${t.excluded.toLocaleString()}명 — 고객 화면에서 알림을 확인하세요.</div>`;
  fillPick(camp);
  if(!(cur&&T.find(x=>x.c.id===cur)))cur=T[0].c.id;
  $('pick').value=cur;page="home";hl=null;renderPhone();showBanner(inbox[cur][0]);
@@ -236,43 +226,17 @@ $('send').onclick=()=>{
 $('reset').onclick=()=>{campaigns=[];inbox={};save();$('sres').innerHTML='<div class="okbox">발송 기록을 초기화했습니다.</div>';fillPick(null);page="home";hl=null;$('banner').innerHTML='';renderPhone();renderCamps();fillCampSel()};
 function renderCamps(){
  if(!campaigns.length){$('camps').innerHTML='<p class="note">아직 발송한 캠페인이 없습니다.</p>';return}
- $('camps').innerHTML='<table><tr><th>캠페인</th><th>발송</th><th>대조군</th><th>수신 미동의 제외</th><th>열람</th><th>이동 화면</th></tr>'+campaigns.map(c=>{const n=c.rows.filter(x=>x.g==='T').length;return `<tr><td>#${c.id}</td><td>${n.toLocaleString()}명</td><td>${(c.rows.length-n).toLocaleString()}명</td><td>${c.excluded.toLocaleString()}명</td><td>${c.opens.size}명</td><td>${LANDS[c.land].t}</td></tr>`}).join('')+'</table>';
+ $('camps').innerHTML='<table><tr><th>캠페인</th><th>발송</th><th>수신 미동의 제외</th><th>열람</th><th>열람률</th><th>이동 화면</th></tr>'+campaigns.map(c=>{const n=c.rows.length;return `<tr><td>#${c.id}</td><td>${n.toLocaleString()}명</td><td>${c.excluded.toLocaleString()}명</td><td>${c.opens.size}명</td><td>${n?(c.opens.size/n*100).toFixed(1):'0.0'}%</td><td>${LANDS[c.land].t}</td></tr>`}).join('')+'</table>';
 }
 
-/* ---------- 관리자: A/B 결과 ---------- */
-function analyze(camp,eff){
- let a1=0,n1=0,a0=0,n0=0;
- camp.rows.forEach(x=>{let act=1-x.c.churn;
-  if(x.g==='T'&&x.c.churn===1&&mulberry32(camp.id*7919+x.c.id)()<eff)act=1;
-  if(x.g==='T'){a1+=act;n1++}else{a0+=act;n0++}});
- if(!n1||!n0)return {n1,n0};
- const p1=a1/n1,p0=a0/n0,pp=(a1+a0)/(n1+n0),se0=Math.sqrt(pp*(1-pp)*(1/n1+1/n0)),se=Math.sqrt(p1*(1-p1)/n1+p0*(1-p0)/n0),z=se0?(p1-p0)/se0:0;
- return {n1,n0,p1,p0,diff:p1-p0,lo:p1-p0-1.96*se,hi:p1-p0+1.96*se,p:2*(1-ncdf(Math.abs(z)))};
-}
-function fillCampSel(){const v=$('camp').value;$('camp').innerHTML=campaigns.map(c=>`<option value="${c.id}">캠페인 #${c.id} (${c.rows.length.toLocaleString()}명)</option>`).join('');if(campaigns.length)$('camp').value=campaigns.find(c=>c.id==v)?v:campaigns[campaigns.length-1].id;renderRes()}
-function renderRes(){
- const camp=campaigns.find(c=>c.id==$('camp').value);
- if(!camp){$('rout').innerHTML='<div class="card"><p class="note">먼저 [① 푸시 발송]에서 푸시를 보내세요.</p></div>';return}
- const e=Math.max(0,Math.min(100,+$('eff').value||0))/100,r=analyze(camp,e);
- if(!r.n0||!r.n1){$('rout').innerHTML='<div class="card"><p class="note">대조군이 없는 캠페인이라 비교할 수 없습니다. 대조군 분할을 켜고 다시 발송하세요.</p></div>';return}
- const pc=x=>(x*100).toFixed(1),sig=r.p<0.05;
- const sens=[0,3,5,8,10,15].map(v=>{const q=analyze(camp,v/100);return `<tr><td>${v}%</td><td>${pc(q.diff)}%p</td><td>${q.p.toFixed(4)}</td><td class="${q.p<0.05?'sig':'nsig'}">${q.p<0.05?'검출됨':'검출 안 됨'}</td></tr>`}).join('');
- $('rout').innerHTML=`<div class="card"><h3>캠페인 #${camp.id} 결과</h3><p class="note">푸시 받은 군 ${r.n1.toLocaleString()}명 / 대조군 ${r.n0.toLocaleString()}명 · 가정 효과 ${(e*100).toFixed(0)}% · 시연 중 열람 ${camp.opens.size}명</p>
- <div class="bars"><div class="bar"><span class="l">푸시 받은 군</span><div class="t"><div class="f" style="width:${pc(r.p1)}%"></div></div><span class="v">${pc(r.p1)}%</span></div>
- <div class="bar"><span class="l">대조군</span><div class="t"><div class="f c" style="width:${pc(r.p0)}%"></div></div><span class="v">${pc(r.p0)}%</span></div></div>
- <p>MAU 활성 비율 차이 <span class="big">${pc(r.diff)}%p</span> <span class="note">(95% 신뢰구간 ${pc(r.lo)} ~ ${pc(r.hi)}%p, p=${r.p.toFixed(4)})</span></p>
- <p class="${sig?'sig':'nsig'}">${sig?'통계적으로 유의 (p<0.05)':'유의하지 않음 (p≥0.05)'}</p></div>
- <div class="card"><h3>민감도: 가정 효과를 바꾸면?</h3><table><tr><th>가정 효과</th><th>활성 비율 차이</th><th>p값</th><th>이 표본에서</th></tr>${sens}</table>
- <p class="note">효과 0%는 "효과가 없을 때 검정이 유의하지 않아야 한다"는 점검입니다. 표본이 작으면 작은 효과는 검출되지 않을 수 있습니다.</p></div>`;
-}
-$('camp').onchange=renderRes;$('eff').addEventListener('input',renderRes);
+function fillCampSel(){}
 
 /* ---------- 고객 앱 ---------- */
 function fillPick(camp){
  let opts;
- if(camp){const T=camp.rows.filter(x=>x.g==='T').slice(0,6),C=camp.rows.filter(x=>x.g==='C').slice(0,2);
+ if(camp){const T=camp.rows.slice(0,8);
   const ex=targets().ranked.filter(r=>!consent.get(r.id)).slice(0,1);
-  opts=T.map(x=>[x.c.id,'푸시 받음']).concat(C.map(x=>[x.c.id,'대조군 - 받지 않음'])).concat(ex.map(r=>[r.id,'수신 미동의 - 제외']));
+  opts=T.map(x=>[x.c.id,'푸시 받음']).concat(ex.map(r=>[r.id,'수신 미동의 - 제외']));
  }else opts=R.slice().sort((x,y)=>y.risk-x.risk||x.id-y.id).filter(r=>consent.get(r.id)).slice(0,6).map(r=>[r.id,AGE_KO[r.age]]);
  if(cur&&!opts.find(o=>o[0]===cur))opts.unshift([cur,'선택 중']);
  $('pick').innerHTML=opts.map(o=>`<option value="${o[0]}">고객 ${o[0]} (${o[1]})</option>`).join('');
@@ -325,7 +289,7 @@ function renderPhone(){
  $('appbody').innerHTML=h;
 }
 function go(p){page=p;if(p!=="benefit")hl=null;renderPhone()}
-function openMsg(i){const m=inbox[cur][i];if(!m)return;m.read=true;const c=campaigns.find(x=>x.id===m.camp);if(c)c.opens.add(cur);save();hl=m.land;page="benefit";$('banner').innerHTML='';renderPhone();renderCamps();if($('a-res').classList.contains('on'))renderRes()}
+function openMsg(i){const m=inbox[cur][i];if(!m)return;m.read=true;const c=campaigns.find(x=>x.id===m.camp);if(c)c.opens.add(cur);save();hl=m.land;page="benefit";$('banner').innerHTML='';renderPhone();renderCamps()}
 function toggleConsent(){consent.set(cur,!consent.get(cur));save();renderPhone();refreshTargets()}
 function toggleBig(){bigText=!bigText;renderPhone()}
 function showBanner(m){const bn=$('banner');bn.innerHTML='';const d=document.createElement('div');d.className='banner';d.innerHTML=`<b>${esc(m.title)}</b><br>${esc(m.body)}`;d.onclick=()=>{bn.innerHTML='';go('alerts')};bn.append(d);setTimeout(()=>{if(bn.contains(d))bn.innerHTML=''},7000)}
@@ -364,7 +328,7 @@ function logout(){adminAuth=false;custAuth=null;userName=null;authPage='login';p
 /* ---------- 정보 탭, 화면 전환 ---------- */
 const M=DATA.metrics,pf=x=>(x*100).toFixed(1)+'%';
 $('kpis').innerHTML=[['전체 고객 (합성)',M.total.toLocaleString()+'명'],['이벤트',M.total_events.toLocaleString()+'건'],['MAU 활성 비율(8~30일)',pf(M.active_rate)],['수신 동의 비율 (가정)',pf(M.consent_rate)],['시연 표시 고객 (테스트)',M.n.toLocaleString()+'명'],['AUC (테스트)',M.auc],['재현율',M.recall],['정밀도',M.precision],['위험 상위 30%가 잡은 이탈',pf(M.top30)]].map(k=>`<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
-document.querySelectorAll('#aTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#aTabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+b.dataset.t));if(b.dataset.t==='res')renderRes()});
+document.querySelectorAll('#aTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#aTabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+b.dataset.t))});
 function setView(v){document.body.dataset.view=v;document.querySelectorAll('#viewSeg button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
 document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>{curView=b.dataset.v;setView(curView)});
 
